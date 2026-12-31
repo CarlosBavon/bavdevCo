@@ -1,4 +1,6 @@
 import RequestForm from './RequestForm.js';
+import projects from './projects.js';
+import Gallery from './Gallery.js';
 
 const services = [
   ['Business websites', 'A clear, fast site that shows what you do and how to reach you.'],
@@ -23,6 +25,8 @@ export default function App() {
         <nav>
           <a href="#services">Services</a>
           <a href="#process">Process</a>
+          {projects.length > 0 && <a href="#projects">Projects</a>}
+          <a href="#contact">Contact</a>
           <a href="#request" className="button">Request a website</a>
         </nav>
       </header>
@@ -43,6 +47,8 @@ export default function App() {
           </dl>
         </section>
 
+        <Gallery />
+
         <section id="process" className="wrap split">
           <h2>How a project runs</h2>
           <ol>
@@ -60,6 +66,14 @@ export default function App() {
             </div>
             <RequestForm />
           </div>
+        </section>
+
+        <section id="contact" className="wrap split">
+          <h2>Contact</h2>
+          <dl>
+            <div className="row"><dt>Phone</dt><dd>+254 181 758 171</dd></div>
+            <div className="row"><dt>Email</dt><dd>bavdevco@gmail.com</dd></div>
+          </dl>
         </section>
       </main>
 

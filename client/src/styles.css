@@ -203,3 +203,51 @@ h3,
   height: 36px;
   background: url(/favicon.svg) center/contain;
 }
+.gallery {
+  display: grid;
+  gap: 40px;
+}
+.shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 1px solid #262626;
+  cursor: zoom-in;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 14px;
+}
+figcaption span {
+  color: #aaa;
+}
+figcaption a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.viewer {
+  margin: auto;
+  width: min(1100px, 94vw);
+  max-height: 92vh;
+  padding: 12px;
+  background: #000;
+  border: 1px solid #444;
+  text-align: right;
+}
+.viewer::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+}
+.viewer img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 12px;
+}
