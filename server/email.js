@@ -12,7 +12,7 @@ function layout(title, content) {
 <tr><td style="background:#000;padding:24px 32px"><img src="cid:logo" width="180" alt="bavdev.co" style="display:block;color:#fff"></td></tr>
 <tr><td style="padding:32px;font-size:15px;line-height:1.6">
 <h1 style="margin:0 0 20px;font-size:24px;line-height:1.3">${title}</h1>${content}</td></tr>
-<tr><td style="border-top:1px solid #ddd;padding:20px 32px;font-size:12px;color:#666">bavdev.co, Kenya. Building digital products that people love to use.</td></tr>
+<tr><td style="border-top:1px solid #ddd;padding:20px 32px;font-size:12px;color:#666">bavdev.xyz, Kenya. Building digital products that people love to use.</td></tr>
 </table></td></tr></table></body></html>`;
 }
 
