@@ -33,18 +33,19 @@ export default function App() {
 
       <main id="top">
         <section className="wrap hero">
-          <h1>Building digital products that people love to use.</h1>
-          <div className="intro">
-            <p>We design and build websites and web apps. Based in Kenya.</p>
-            <a href="#request" className="button">Request a website</a>
+          <div>
+            <h1>We design and build websites for Kenyan businesses.</h1>
+            <p>Company sites, online shops and booking systems that work well on a phone. Tell us what you need and we reply with a price and timeline.</p>
+            <div className="actions">
+              <a href="#request" className="button">Request a website</a>
+              <a href="#projects" className="more">See our work</a>
+            </div>
           </div>
+          <figure className="visual">
+            <img src="/hero.svg" alt="A salon booking website shown on a computer and a phone" width="760" height="600" />
+            <figcaption>Concept design: salon booking</figcaption>
+          </figure>
         </section>
-
-        <div className="band">
-          <ul className="wrap">
-            {services.map(([title]) => <li key={title}>{title}</li>)}
-          </ul>
-        </div>
 
         <Gallery />
 
