@@ -1,5 +1,6 @@
 import { createRoot } from 'react-dom/client';
 import App from './App.js';
+import ToTop from './ToTop.js';
 import './styles.css';
 
 // Scroll to the section without adding #name to the address bar.
@@ -14,4 +15,9 @@ document.addEventListener('click', e => {
     section.scrollIntoView();
 });
 
-createRoot(document.getElementById('root')).render(<App />);
+createRoot(document.getElementById('root')).render(
+    <>
+        <App />
+        <ToTop />
+    </>
+);
