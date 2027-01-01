@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 const types = ['Business website', 'Online store', 'Web application', 'Portfolio', 'Redesign', 'Something else'];
-const empty = { name: '', email: '', phone: '', type: types[0], budget: '', timeline: '', details: '', website: '' };
+const empty = { name: '', email: '', phone: '', type: types[0], budget: '', timeline: '', details: '', website: '', whatsappOk: false };
 
 export default function RequestForm() {
   const [form, setForm] = useState(empty);
@@ -52,6 +52,10 @@ export default function RequestForm() {
       <label>When do you need it? (optional)<input {...bind('timeline')} maxLength="60" /></label>
       <label className="full">Describe your project
         <textarea {...bind('details')} required minLength="20" maxLength="3000" rows="5" />
+      </label>
+      <label className="full consent">
+        <input type="checkbox" checked={form.whatsappOk} onChange={e => setForm({ ...form, whatsappOk: e.target.checked })} />
+        Send me updates about this request on WhatsApp
       </label>
       <input {...bind('website')} className="trap" tabIndex="-1" autoComplete="off" aria-hidden="true" />
       {error && <p className="full error" role="alert">{error}</p>}
