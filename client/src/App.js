@@ -21,7 +21,7 @@ export default function App() {
   return (
     <>
       <header className="wrap bar">
-        <a href="#top" className="logo">bavdev.co</a>
+        <a href="#top" className="logo"><span>bavdev<em>.co</em></span></a>
         <nav>
           <a href="#services">Services</a>
           <a href="#process">Process</a>
@@ -33,10 +33,20 @@ export default function App() {
 
       <main id="top">
         <section className="wrap hero">
-          <h1>Building digital products that people love to use.</h1>
-          <p>We design and build websites and web apps. Based in Kenya.</p>
-          <a href="#request" className="button">Request a website</a>
+          <h1>Building digital products that people <em>love</em> to use.</h1>
+          <div className="intro">
+            <p>We design and build websites and web apps. Based in Kenya.</p>
+            <a href="#request" className="button">Request a website</a>
+          </div>
         </section>
+
+        <div className="band">
+          <ul className="wrap">
+            {services.map(([title]) => <li key={title}>{title}</li>)}
+          </ul>
+        </div>
+
+        <Gallery />
 
         <section id="services" className="wrap split">
           <h2>What we build</h2>
@@ -46,8 +56,6 @@ export default function App() {
             ))}
           </dl>
         </section>
-
-        <Gallery />
 
         <section id="process" className="wrap split">
           <h2>How a project runs</h2>
@@ -78,7 +86,7 @@ export default function App() {
       </main>
 
       <footer className="wrap bar">
-        <span className="logo">bavdev.co</span>
+        <span className="logo"><span>bavdev<em>.co</em></span></span>
         <span>© {new Date().getFullYear()} bavdev.co, Kenya</span>
       </footer>
     </>
