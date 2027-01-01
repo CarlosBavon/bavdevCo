@@ -27,7 +27,7 @@ export default function App() {
           <a href="#process">Process</a>
           {projects.length > 0 && <a href="#projects">Projects</a>}
           <a href="#contact">Contact</a>
-          <a href="#request" className="button">Request a website</a>
+          <a href="https://wa.me/254799657824" className="button" target="_blank" rel="noreferrer">WhatsApp us</a>
         </nav>
       </header>
 
