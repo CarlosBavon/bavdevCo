@@ -33,7 +33,7 @@ export default function App() {
 
       <main id="top">
         <section className="wrap hero">
-          <h1>Building digital products that people <em>love</em> to use.</h1>
+          <h1>Building digital products that people love to use.</h1>
           <div className="intro">
             <p>We design and build websites and web apps. Based in Kenya.</p>
             <a href="#request" className="button">Request a website</a>
