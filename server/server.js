@@ -7,6 +7,7 @@ import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Request from './Request.js';
+import chat from './chat.js';
 import { Lead } from './lead.js';
 import { router as whatsapp, startScheduler, sendTemplate, toPhone } from './whatsapp.js';
 import { sendEmails } from './email.js';
@@ -18,6 +19,7 @@ app.set('trust proxy', 1);
 app.use(helmet());
 app.use('/api/whatsapp', whatsapp); // before express.json, it needs the raw body
 app.use(express.json({ limit: '20kb' }));
+app.use('/api/chat', chat);
 
 const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, message: { error: 'Too many requests. Try again in 15 minutes.' } });
 
