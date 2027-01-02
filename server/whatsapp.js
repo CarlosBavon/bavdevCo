@@ -38,10 +38,11 @@ const alertOwner = (subject, text) => post('https://api.resend.com/emails',
 async function askAI(history) {
   const messages = history.slice(-12);
   while (messages[0]?.role !== 'user') messages.shift();
-  const data = await post('https://api.anthropic.com/v1/messages',
-    { 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' },
-    { model: env.AI_MODEL || 'claude-haiku-5-5', max_tokens: 1000, system: PROMPT, messages: messages.map(m => ({ role: m.role, content: m.content })) });
-  return data.content.filter(b => b.type === 'text').map(b => b.text).join('\n').trim();
+  const data = await post('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    { Authorization: `Bearer ${env.GEMINI_API_KEY}` },
+    { model: env.AI_MODEL || 'gemini-3.1-flash-lite', max_tokens: 1000,
+      messages: [{ role: 'system', content: PROMPT }, ...messages.map(m => ({ role: m.role, content: m.content }))] });
+  return data.choices?.[0]?.message?.content?.trim() || '';
 }
 
 const HELP = `Commands:
