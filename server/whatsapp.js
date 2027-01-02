@@ -26,8 +26,10 @@ const whatsapp = message => post(
 const sendText = (to, body) => whatsapp({ to, type: 'text', text: { body } });
 export const sendTemplate = (to, name, params = []) => whatsapp({
   to, type: 'template',
-  template: { name, language: { code: env.WA_TEMPLATE_LANG || 'en' },
-    ...(params.length && { components: [{ type: 'body', parameters: params.map(text => ({ type: 'text', text })) }] }) }
+  template: {
+    name, language: { code: env.WA_TEMPLATE_LANG || 'en' },
+    ...(params.length && { components: [{ type: 'body', parameters: params.map(text => ({ type: 'text', text })) }] })
+  }
 });
 
 const alertOwner = (subject, text) => post('https://api.resend.com/emails',
@@ -40,8 +42,10 @@ async function askAI(history) {
   while (messages[0]?.role !== 'user') messages.shift();
   const data = await post('https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
     { Authorization: `Bearer ${env.GEMINI_API_KEY}` },
-    { model: env.AI_MODEL || 'gemini-3.1-flash-lite', max_tokens: 1000,
-      messages: [{ role: 'system', content: PROMPT }, ...messages.map(m => ({ role: m.role, content: m.content }))] });
+    {
+      model: env.AI_MODEL || 'gemini-3.1-flash-lite', max_tokens: 1000,
+      messages: [{ role: 'system', content: PROMPT }, ...messages.map(m => ({ role: m.role, content: m.content }))]
+    });
   return data.choices?.[0]?.message?.content?.trim() || '';
 }
 
@@ -122,17 +126,21 @@ async function handle(msg, profile) {
 
 export const router = express.Router();
 
-router.get('/', (req, res) => req.query['hub.verify_token'] === env.WA_VERIFY_TOKEN
-  ? res.send(String(req.query['hub.challenge'])) : res.sendStatus(403));
-
 router.post('/', express.json({ verify: (req, res, buf) => { req.raw = buf; } }), (req, res) => {
+  console.log('Webhook received');
   const expected = Buffer.from('sha256=' + crypto.createHmac('sha256', env.WA_APP_SECRET || '').update(req.raw || '').digest('hex'));
   const given = Buffer.from(req.get('x-hub-signature-256') || '');
-  if (!env.WA_APP_SECRET || given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) return res.sendStatus(401);
+  if (!env.WA_APP_SECRET || given.length !== expected.length || !crypto.timingSafeEqual(given, expected)) {
+    console.error('Webhook rejected: check WA_APP_SECRET');
+    return res.sendStatus(401);
+  }
   res.sendStatus(200);
   for (const entry of req.body.entry || []) for (const { value } of entry.changes || []) {
     for (const msg of value.messages || []) {
-      handle(msg, value.contacts?.[0]?.profile?.name).catch(err => console.error('WhatsApp:', err.message));
+      console.log('Message from', msg.from);
+      handle(msg, value.contacts?.[0]?.profile?.name)
+        .then(() => console.log('Handled', msg.from))
+        .catch(err => console.error('WhatsApp:', err.message));
     }
   }
 });
